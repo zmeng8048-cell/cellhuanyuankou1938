@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Fonts */
+  --font-serif: "Songti SC", "Noto Serif SC", "SimSun", serif;
+  --font-sans: "Inter", "system-ui", "sans-serif";
+}
+
+:root {
+  --radius: 0.5rem;
+  
+  /* User Defined Default Theme (Dark Navy & Orange) */
+  /* Background: #0B1723 (Dark Navy) */
+  /* Primary: #EF8200 (Orange) */
+  /* Secondary: #222F3C (Blue Grey) */
+  /* Text: #F1EEEB (Off-white) */
+
+  --background: #0B1723;
+  --foreground: #F1EEEB;
+  
+  --card: #16202C; /* Slightly lighter than bg for subtle separation, or use Secondary */
+  --card-foreground: #F1EEEB;
+  
+  --popover: #222F3C;
+  --popover-foreground: #F1EEEB;
+  
+  --primary: #EF8200;
+  --primary-foreground: #0B1723; /* Dark text on orange button for readability */
+  
+  --secondary: #222F3C;
+  --secondary-foreground: #F1EEEB;
+  
+  --muted: #1A2633;
+  --muted-foreground: #94A3B8;
+  
+  --accent: #222F3C;
+  --accent-foreground: #EF8200;
+  
+  --destructive: #EF4444;
+  
+  --border: #222F3C;
+  --input: #222F3C;
+  --ring: #EF8200;
+  
+  --chart-1: #EF8200;
+  --chart-2: #222F3C;
+  --chart-3: #F1EEEB;
+  --chart-4: #F59E0B;
+  --chart-5: #3B82F6;
+  
+  /* Sidebar uses the main background but can have different accents */
+  --sidebar: #0B1723;
+  --sidebar-foreground: #F1EEEB;
+  --sidebar-primary: #EF8200;
+  --sidebar-primary-foreground: #0B1723;
+  --sidebar-accent: #222F3C;
+  --sidebar-accent-foreground: #EF8200;
+  --sidebar-border: #222F3C;
+  --sidebar-ring: #EF8200;
+}
+
+/* Since the default is already dark, .dark class can just inherit or refine */
+.dark {
+  --background: #0B1723;
+  --foreground: #F1EEEB;
+  /* ... same values ... */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  /* Article Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-bold tracking-tight text-primary scroll-m-20;
+  }
+  
+  p {
+    @apply font-serif leading-7 [&:not(:first-child)]:mt-6 text-lg text-foreground/90;
+  }
+  
+  .article-content {
+    @apply max-w-none;
+  }
+
+  /* Print Styles */
+  @media print {
+    aside, header, footer {
+      display: none !important;
+    }
+    main {
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+    }
+    .article-content {
+      width: 100% !important;
+    }
+    body {
+      color: black !important;
+      background: white !important;
+    }
+    a {
+      text-decoration: none !important;
+      color: black !important;
+    }
+  }
+}
